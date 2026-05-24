@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PARALLAX - Today</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Config -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error": "#ba1a1a",
+                    "on-tertiary-container": "#647495",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#f7f3f2",
+                    "outline-variant": "#c5c7c1",
+                    "surface-tint": "#5e5f5c",
+                    "on-background": "#1c1b1b",
+                    "surface-container": "#f1edec",
+                    "surface-container-highest": "#e5e2e1",
+                    "surface": "#fcf8f7",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary-container": "#747471",
+                    "outline": "#757873",
+                    "on-tertiary-fixed": "#081b38",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#ddd9d8",
+                    "secondary-container": "#e4e2e1",
+                    "tertiary-fixed": "#d7e2ff",
+                    "on-secondary-fixed-variant": "#474747",
+                    "tertiary": "#4e5f7e",
+                    "on-surface-variant": "#454843",
+                    "on-error-container": "#93000a",
+                    "on-secondary-container": "#656464",
+                    "surface-bright": "#fcf8f7",
+                    "background": "#fcf8f7",
+                    "primary-fixed-dim": "#c7c7c3",
+                    "on-primary-fixed-variant": "#464744",
+                    "surface-variant": "#e5e2e1",
+                    "secondary": "#5f5e5e",
+                    "primary-fixed": "#e3e2df",
+                    "secondary-fixed-dim": "#c8c6c6",
+                    "inverse-primary": "#c7c7c3",
+                    "on-tertiary-fixed-variant": "#374765",
+                    "tertiary-container": "#fdfbff",
+                    "inverse-on-surface": "#f4f0ef",
+                    "surface-container-high": "#ebe7e6",
+                    "secondary-fixed": "#e4e2e1",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#fdfcf8",
+                    "on-primary-fixed": "#1b1c1a",
+                    "on-surface": "#1c1b1b",
+                    "on-secondary-fixed": "#1b1c1c",
+                    "on-tertiary": "#ffffff",
+                    "primary": "#5e5f5c",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#313030",
+                    "tertiary-fixed-dim": "#b6c7eb"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "max-width": "1440px",
+                    "gutter": "32px",
+                    "margin-mobile": "24px",
+                    "section-gap": "128px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "display-lg": [
+                            "Manrope"
+                    ],
+                    "label-caps": [
+                            "JetBrains Mono"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Manrope"
+                    ],
+                    "display-lg-mobile": [
+                            "Manrope"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ],
+                    "caption": [
+                            "Inter"
+                    ],
+                    "headline-xl": [
+                            "Manrope"
+                    ]
+            },
+            "fontSize": {
+                    "display-lg": [
+                            "64px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.04em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "display-lg-mobile": [
+                            "40px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.03em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "caption": [
+                            "13px",
+                            {
+                                    "lineHeight": "1.4",
+                                    "letterSpacing": "0",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-xl": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-tertiary-fixed selection:text-on-tertiary-fixed min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="sticky top-0 z-50 w-full border-b border-outline-variant bg-surface">
+<div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 max-w-max-width mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-xl text-headline-xl tracking-tighter text-on-surface" href="#">PARALLAX</a>
+<div class="hidden md:flex gap-6 font-label-caps text-label-caps uppercase">
+<a class="text-on-surface border-b-2 border-primary pb-1 opacity-80 transition-opacity" href="#">Today</a>
+<a class="text-secondary hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-2 py-1 rounded" href="#">Archive</a>
+<a class="text-secondary hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-2 py-1 rounded" href="#">About</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container-low border-b border-outline-variant px-4 py-2 text-sm focus:outline-none focus:border-on-surface transition-colors w-48 font-body-md" placeholder="Search insights..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-secondary text-sm">search</span>
+</div>
+<button class="font-label-caps text-label-caps uppercase text-primary border border-outline-variant px-4 py-2 rounded hover:bg-surface-container-highest transition-colors">Sign In</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop py-section-gap">
+<!-- Hero Section -->
+<header class="mb-24 md:mb-32 max-w-4xl">
+<p class="font-label-caps text-label-caps uppercase text-secondary mb-6 tracking-widest border-l border-tertiary pl-4">MAY 24, 2026</p>
+<h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-surface mb-6">The 10 stories shaping today.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Structured intelligence briefings for modern readers. Cut through the noise with algorithmic curation and editorial precision.</p>
+</header>
+<!-- Asymmetric Modular Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Story 1 (Large Lead) -->
+<article class="md:col-span-8 flex flex-col border border-outline-variant bg-surface hover:border-outline transition-colors group cursor-pointer h-full">
+<div class="p-8 flex flex-col h-full justify-between">
+<div>
+<div class="flex justify-between items-start mb-6">
+<span class="font-label-caps text-label-caps uppercase text-tertiary bg-surface-container-low px-2 py-1 rounded">Geopolitics</span>
+<div class="flex items-center gap-3 text-secondary">
+<span class="font-label-caps text-label-caps flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 12 min</span>
+<span class="font-label-caps text-label-caps flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-[16px]">query_stats</span> 96%</span>
+</div>
+</div>
+<h2 class="font-headline-xl text-headline-xl text-on-surface mb-4 group-hover:text-tertiary transition-colors">Global Supply Chain Realignments Shift Focus to Southeast Asia.</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Major technology manufacturers are accelerating their decoupling from traditional manufacturing hubs, establishing new primary production corridors in Vietnam and Indonesia.</p>
+</div>
+<div class="border-t border-outline-variant pt-4 mt-8 relative pl-4">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary opacity-50"></div>
+<p class="font-caption text-caption text-secondary uppercase tracking-wider mb-1">Why it matters</p>
+<p class="font-body-md text-body-md text-on-surface-variant">This marks a permanent structural shift in global trade routes, likely impacting consumer electronics pricing and long-term economic stability in the APAC region.</p>
+</div>
+</div>
+</article>
+<!-- Story 2 (Tall Secondary Lead) -->
+<article class="md:col-span-4 flex flex-col border border-outline-variant bg-surface hover:border-outline transition-colors group cursor-pointer h-full">
+<div class="h-48 bg-surface-container-high border-b border-outline-variant relative overflow-hidden">
+<img alt="Satellite view of earth showcasing global connections" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="A striking high-contrast satellite view of earth at night, showcasing glowing global connections across continents. The image uses a cool, sophisticated color palette of deep navy and bright white lights, emphasizing a modern, technology-driven aesthetic suitable for a high-end publication. The mood is vast and analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBb0ULSwmWD-hZ3j1ecn8sO9Hc9kjBldkg1wNPDb2Uj0QiPowWwyaaGg-5NslqJE3ew-2oL_hZKpNG1jYNPFD2Ute-NkShW3WE9thyGFY3sZlfVovKu3-o9mevNt37rgdfUQrZoWOeYOIdaL3_hy1D7fgReCa66kK-OfKj3WYPWOqb6fRGFPvfSDxLrpvBjjxhFJUNZfhwjfhjn1WEsZorA9LA4yMEf_mFKiTbfL7OcjnKm3XXmEMyk2eUY9wJICY2ABjXVfylkeMYn"/>
+</div>
+<div class="p-6 flex flex-col h-full justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps uppercase text-tertiary bg-surface-container-low px-2 py-1 rounded">Technology</span>
+<span class="font-label-caps text-label-caps flex items-center gap-1 text-tertiary"><span class="material-symbols-outlined text-[16px]">query_stats</span> 92%</span>
+</div>
+<h3 class="font-headline-lg text-headline-lg text-on-surface mb-3 group-hover:text-tertiary transition-colors">Quantum Computing Reaches Commercial Viability Milestone.</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">A consortium of research institutions has successfully stabilized logical qubits at room temperature for extended durations.</p>
+</div>
+<div class="border-t border-outline-variant pt-4 mt-4">
+<p class="font-label-caps text-label-caps text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">schedule</span> 8 min read</p>
+</div>
+</div>
+</article>
+<!-- Story 3 -->
+<article class="md:col-span-4 border border-outline-variant bg-surface hover:border-outline transition-colors group cursor-pointer p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps uppercase text-tertiary bg-surface-container-low px-2 py-1 rounded">Economics</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface mb-2 group-hover:text-tertiary transition-colors">Central Banks Signal Deflationary Pressures.</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">Revised Q3 forecasts indicate a sharper than expected cooling in core inflation metrics across major economies.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4 mt-4">
+<span class="font-label-caps text-label-caps text-secondary">5 MIN</span>
+<span class="font-label-caps text-label-caps text-tertiary">88% CONFIDENCE</span>
+</div>
+</article>
+<!-- Story 4 -->
+<article class="md:col-span-4 border border-outline-variant bg-surface hover:border-outline transition-colors group cursor-pointer p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps uppercase text-tertiary bg-surface-container-low px-2 py-1 rounded">Environment</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface mb-2 group-hover:text-tertiary transition-colors">Ocean Surface Temperatures Plateau.</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">New satellite data suggests a temporary stabilization in equatorial Pacific heating anomalies.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4 mt-4">
+<span class="font-label-caps text-label-caps text-secondary">4 MIN</span>
+<span class="font-label-caps text-label-caps text-tertiary">91% CONFIDENCE</span>
+</div>
+</article>
+<!-- Story 5 -->
+<article class="md:col-span-4 border border-outline-variant bg-surface hover:border-outline transition-colors group cursor-pointer p-6 flex flex-col justify-between">
+<div>
+<div class="flex justify-between items-start mb-4">
+<span class="font-label-caps text-label-caps uppercase text-tertiary bg-surface-container-low px-2 py-1 rounded">Society</span>
+</div>
+<h4 class="font-headline-lg text-headline-lg text-on-surface mb-2 group-hover:text-tertiary transition-colors">Urban Migration Patterns Reverse in Europe.</h4>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4 text-sm">Demographic data points to a sustained movement towards mid-sized regional centers, driven by remote work stabilization.</p>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant pt-4 mt-4">
+<span class="font-label-caps text-label-caps text-secondary">7 MIN</span>
+<span class="font-label-caps text-label-caps text-tertiary">85% CONFIDENCE</span>
+</div>
+</article>
+</div>
+</main>
+<!-- Simple Footer -->
+<footer class="border-t border-outline-variant bg-surface-container-low py-12 mt-auto">
+<div class="max-w-max-width mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-6">
+<span class="font-headline-lg text-headline-lg tracking-tighter text-on-surface">PARALLAX</span>
+<div class="flex gap-6 font-label-caps text-label-caps text-secondary">
+<a class="hover:text-on-surface transition-colors" href="#">Terms</a>
+<a class="hover:text-on-surface transition-colors" href="#">Privacy</a>
+<a class="hover:text-on-surface transition-colors" href="#">Contact</a>
+</div>
+</div>
+</footer>
+</body></html>

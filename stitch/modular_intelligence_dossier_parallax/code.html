@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PARALLAX - Deep Dive Dossier</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "error": "#ba1a1a",
+                      "on-tertiary-container": "#647495",
+                      "on-primary": "#ffffff",
+                      "surface-container-low": "#f7f3f2",
+                      "outline-variant": "#c5c7c1",
+                      "surface-tint": "#5e5f5c",
+                      "on-background": "#1c1b1b",
+                      "surface-container": "#f1edec",
+                      "surface-container-highest": "#e5e2e1",
+                      "surface": "#fcf8f7",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#747471",
+                      "outline": "#757873",
+                      "on-tertiary-fixed": "#081b38",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#ddd9d8",
+                      "secondary-container": "#e4e2e1",
+                      "tertiary-fixed": "#d7e2ff",
+                      "on-secondary-fixed-variant": "#474747",
+                      "tertiary": "#4e5f7e",
+                      "on-surface-variant": "#454843",
+                      "on-error-container": "#93000a",
+                      "on-secondary-container": "#656464",
+                      "surface-bright": "#fcf8f7",
+                      "background": "#fcf8f7",
+                      "primary-fixed-dim": "#c7c7c3",
+                      "on-primary-fixed-variant": "#464744",
+                      "surface-variant": "#e5e2e1",
+                      "secondary": "#5f5e5e",
+                      "primary-fixed": "#e3e2df",
+                      "secondary-fixed-dim": "#c8c6c6",
+                      "inverse-primary": "#c7c7c3",
+                      "on-tertiary-fixed-variant": "#374765",
+                      "tertiary-container": "#fdfbff",
+                      "inverse-on-surface": "#f4f0ef",
+                      "surface-container-high": "#ebe7e6",
+                      "secondary-fixed": "#e4e2e1",
+                      "on-secondary": "#ffffff",
+                      "primary-container": "#fdfcf8",
+                      "on-primary-fixed": "#1b1c1a",
+                      "on-surface": "#1c1b1b",
+                      "on-secondary-fixed": "#1b1c1c",
+                      "on-tertiary": "#ffffff",
+                      "primary": "#5e5f5c",
+                      "error-container": "#ffdad6",
+                      "inverse-surface": "#313030",
+                      "tertiary-fixed-dim": "#b6c7eb"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "64px",
+                      "max-width": "1440px",
+                      "gutter": "32px",
+                      "margin-mobile": "24px",
+                      "section-gap": "128px",
+                      "unit": "4px"
+              },
+              "fontFamily": {
+                      "display-lg": [
+                              "Manrope"
+                      ],
+                      "label-caps": [
+                              "JetBrains Mono"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "display-lg-mobile": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "caption": [
+                              "Inter"
+                      ],
+                      "headline-xl": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "display-lg": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.04em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg-mobile": [
+                              "40px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "caption": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "letterSpacing": "0",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-xl": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+            },
+          }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .intelligence-rail {
+                @apply relative pl-6 border-l-2 border-tertiary;
+            }
+            .editorial-card {
+                @apply bg-surface border border-outline-variant rounded p-8 md:p-12;
+            }
+            .nav-link {
+                @apply font-label-caps text-label-caps tracking-widest uppercase;
+            }
+        }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased overflow-x-hidden selection:bg-tertiary-container selection:text-on-tertiary-container">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim font-display-lg text-display-lg text-primary dark:text-primary-fixed border-b border-outline-variant dark:border-outline docked full-width top-0 flat no shadows sticky z-50">
+<div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-max-width mx-auto">
+<div class="flex items-center gap-8">
+<span class="font-headline-xl text-headline-xl tracking-tighter text-on-surface dark:text-on-surface-variant font-bold">PARALLAX</span>
+<nav class="hidden md:flex gap-6">
+<a class="nav-link text-on-surface dark:text-on-surface-variant border-b-2 border-primary pb-1 opacity-80 transition-opacity" href="#">Today</a>
+<a class="nav-link text-secondary dark:text-secondary-fixed-dim hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-2 py-1 rounded" href="#">Archive</a>
+<a class="nav-link text-secondary dark:text-secondary-fixed-dim hover:text-on-surface hover:bg-surface-container-highest transition-colors duration-200 px-2 py-1 rounded" href="#">About</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex relative">
+<input class="bg-surface-container-low border-b border-outline-variant text-on-surface font-body-md py-1 px-2 focus:outline-none focus:border-tertiary w-64" placeholder="Search Intelligence..." type="text"/>
+<span class="material-symbols-outlined absolute right-2 top-1.5 text-secondary text-sm">search</span>
+</div>
+<button class="font-label-caps text-label-caps text-on-primary bg-primary px-4 py-2 rounded">Sign In</button>
+</div>
+</div>
+</header>
+<div class="flex w-full mx-auto">
+<!-- Main Content Canvas -->
+<main class="w-full px-margin-mobile md:px-margin-desktop py-16 max-w-7xl mx-auto">
+<!-- Dossier Header -->
+<div class="mb-section-gap">
+<div class="flex items-center gap-4 mb-6 font-label-caps text-label-caps text-secondary uppercase tracking-widest border-b border-outline-variant pb-2 inline-flex">
+<span>Geopolitics</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span>Updated: 2h ago</span>
+<span class="w-1 h-1 bg-outline rounded-full"></span>
+<span>8 Min Read</span>
+</div>
+<h1 class="font-display-lg text-display-lg md:text-display-lg text-on-surface mb-6 leading-tight max-w-4xl">The Silicon Chokehold: Semiconductor Supply Chain Realignment</h1>
+<p class="font-headline-lg text-headline-lg text-on-surface-variant max-w-3xl mb-8 leading-snug">An analysis of the accelerated decoupling in global semiconductor manufacturing and its immediate geopolitical ramifications across East Asia and Western markets.</p>
+<div class="flex items-center gap-2 bg-surface-container-low px-4 py-2 rounded w-max border border-outline-variant">
+<span class="material-symbols-outlined text-tertiary" data-weight="fill">verified</span>
+<span class="font-label-caps text-label-caps">Confidence: <span class="font-bold text-on-surface">HIGH</span></span>
+</div>
+</div>
+<!-- 1. TL;DR -->
+<section class="mb-section-gap scroll-mt-32" id="tldr">
+<h2 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-widest">01. Executive Summary (TL;DR)</h2>
+<div class="bg-[#1A2B48] text-on-primary p-8 md:p-12 rounded-lg relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-tertiary"></div>
+<p class="font-headline-lg text-headline-lg font-light leading-relaxed">
+                        Global tech powers are aggressively decoupling semiconductor supply chains, shifting production away from traditional hubs. This accelerates economic fragmentation but creates immediate opportunities in emerging manufacturing centers.
+                    </p>
+</div>
+</section>
+<!-- 2. Simple Explanation -->
+<section class="mb-section-gap scroll-mt-32" id="explanation">
+<h2 class="font-label-caps text-label-caps text-secondary mb-4 uppercase tracking-widest border-b border-outline-variant pb-2">02. The Situation in Plain Terms</h2>
+<div class="intelligence-rail">
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+                        Imagine the world's most complex factories are mostly located in a few politically tense neighborhoods. Major nations are now spending billions to build new factories in their own backyards to ensure they don't run out of the essential computer chips needed for everything from smartphones to fighter jets. This "insurance policy" is changing global trade routes overnight.
+                    </p>
+</div>
+</section>
+<!-- 3. 5W1H (Redesigned Asymmetrical Editorial Grid) -->
+<section class="mb-section-gap scroll-mt-32" id="5w1h">
+<h2 class="font-label-caps text-label-caps text-secondary mb-12 uppercase tracking-widest border-b border-outline-variant pb-2">03. Situational Analysis (5W1H)</h2>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+<!-- WHAT (Hero Analysis) -->
+<div class="md:col-span-12 editorial-card bg-surface-container-low border-none shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-0 left-0 w-2 h-full bg-primary"></div>
+<div class="pl-4">
+<div class="font-label-caps text-label-caps text-primary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">memory</span> WHAT is happening?
+                                </div>
+<h3 class="font-display-lg-mobile text-display-lg-mobile md:text-display-lg mb-6 leading-tight">Massive Capital Reallocation &amp; Decoupling</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed max-w-4xl mb-8">A synchronized, state-sponsored effort to domesticate or 'friend-shore' advanced semiconductor fabrication. Trillions of dollars in subsidies are being deployed globally to construct localized supply chains. This represents the largest industrial policy shift in decades, moving away from hyper-optimized global efficiency toward resilient, albeit redundant, national capacities.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 border-t border-outline-variant">
+<div>
+<h4 class="font-headline-lg text-headline-lg mb-2 text-on-surface">Primary Focus</h4>
+<p class="font-body-md text-body-md text-secondary">Sub-5nm nodes and advanced packaging capabilities, shifting from "just-in-time" to "just-in-case" inventory models.</p>
+</div>
+<div>
+<h4 class="font-headline-lg text-headline-lg mb-2 text-on-surface">Strategic Shift</h4>
+<p class="font-body-md text-body-md text-secondary">Transitioning from hyper-globalized dependency to segmented regional self-sufficiency blocks.</p>
+</div>
+<div>
+<h4 class="font-headline-lg text-headline-lg mb-2 text-on-surface">Market Signal</h4>
+<p class="font-body-md text-body-md text-secondary">Unprecedented CapEx spending overriding short-term profitability metrics for long-term strategic positioning.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- WHY & WHO (Side-by-side) -->
+<div class="md:col-span-7 editorial-card flex flex-col">
+<div class="font-label-caps text-label-caps text-tertiary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">warning</span> WHY is it urgent?
+                        </div>
+<h3 class="font-headline-xl text-headline-xl mb-4 leading-tight">Vulnerability Exposed</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-6">The fragility of the legacy supply chain was exposed during recent global disruptions (pandemic shortages, geopolitical blockades). Coupled with rising tensions in the Taiwan Strait and the weaponization of trade policies, nations now view semiconductor autonomy as synonymous with national security.</p>
+<div class="bg-surface-container-highest p-6 rounded mt-auto">
+<h4 class="font-headline-lg text-headline-lg text-on-surface mb-2">The Strategic Imperative</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">To secure the foundational technology powering modern military, AI, and economic infrastructures before potential chokepoint escalations.</p>
+</div>
+</div>
+<div class="md:col-span-5 editorial-card bg-surface-container-low border-none">
+<div class="font-label-caps text-label-caps text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">groups</span> WHO is driving this?
+                        </div>
+<h3 class="font-headline-xl text-headline-xl mb-4 leading-tight">State &amp; Corporate Actors</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-6">A complex interplay between government policy and corporate execution.</p>
+<ul class="space-y-4">
+<li class="flex items-start gap-3 border-b border-outline-variant pb-4">
+<span class="material-symbols-outlined text-tertiary mt-1">account_balance</span>
+<div>
+<span class="block font-bold text-on-surface">State Governments</span>
+<span class="text-secondary font-body-md">US (CHIPS Act), EU (European Chips Act), Japan, China</span>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary mt-1">precision_manufacturing</span>
+<div>
+<span class="block font-bold text-on-surface">Foundry Operators</span>
+<span class="text-secondary font-body-md">TSMC, Intel, Samsung navigating subsidies and geopolitics.</span>
+</div>
+</li>
+</ul>
+</div>
+<!-- WHERE & WHEN (Asymmetrical) -->
+<div class="md:col-span-4 editorial-card">
+<div class="font-label-caps text-label-caps text-secondary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">schedule</span> WHEN will this peak?
+                        </div>
+<h3 class="font-headline-xl text-headline-xl mb-4 leading-tight">The 2025-2030 Window</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">The inflection point for facility completions is scheduled between 2025-2027. However, the operational optimization, yield improvement, and supply chain stabilization of these new hubs will likely extend well into 2030, marking a decade of transition.</p>
+</div>
+<div class="md:col-span-8 editorial-card bg-surface-container border-outline">
+<div class="font-label-caps text-label-caps text-tertiary mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">public</span> WHERE is the impact?
+                        </div>
+<h3 class="font-headline-xl text-headline-xl mb-4 leading-tight">Redrawing the Global Map</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8">Historically concentrated in Taiwan and South Korea (representing over 80% of advanced logic capacity), the geographic footprint is violently expanding.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="border-l-2 border-primary pl-4">
+<span class="block font-bold text-on-surface mb-1">New Epicenters</span>
+<span class="text-on-surface-variant">US Southwest (Arizona, Texas), Western Europe (Germany, Ireland).</span>
+</div>
+<div class="border-l-2 border-secondary pl-4">
+<span class="block font-bold text-on-surface mb-1">Secondary Hubs (ATP)</span>
+<span class="text-on-surface-variant">India, Vietnam, Malaysia emerging as crucial centers for Assembly, Testing, and Packaging.</span>
+</div>
+</div>
+</div>
+<!-- HOW (New Section for deep narrative) -->
+<div class="md:col-span-12 editorial-card bg-primary text-on-primary">
+<div class="font-label-caps text-label-caps text-primary-fixed-dim mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">architecture</span> HOW is it being executed?
+                        </div>
+<div class="grid md:grid-cols-2 gap-12">
+<div>
+<h3 class="font-display-lg-mobile text-display-lg-mobile mb-6 leading-tight">Subsidies &amp; Export Controls</h3>
+<p class="font-body-lg text-body-lg leading-relaxed text-surface-container-low mb-6">The strategy is two-pronged: accelerating domestic capacity through unprecedented capital injections while actively degrading strategic competitors' capabilities through stringent export controls on advanced tooling (e.g., ASML EUV lithography machines) and AI accelerators.</p>
+</div>
+<div>
+<h4 class="font-headline-lg text-headline-lg mb-4 border-b border-primary-fixed-dim pb-2">Key Mechanisms</h4>
+<ul class="space-y-4 font-body-md text-surface-container-low">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim mt-1">check_circle</span>
+<span>Direct capital grants and massive tax credits for fab construction.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim mt-1">check_circle</span>
+<span>Multilateral agreements (e.g., US-Japan-Netherlands) to restrict technology transfers.</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed-dim mt-1">check_circle</span>
+<span>Public-private partnerships to build domestic talent pipelines and R&amp;D ecosystems.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>
